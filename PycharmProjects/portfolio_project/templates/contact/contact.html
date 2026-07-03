@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% load crispy_forms_filters %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}تماس با من - {{ SITE_NAME }}{% endblock %}
+
+{% block meta_description %}ارسال پیام، ارتباط با توسعه‌دهنده، فرم تماس{% endblock %}
+
+{% block content %}
+<section class="contact-section py-5">
+    <div class="container">
+        <!-- هدر صفحه -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-5 fw-bold">تماس با من</h1>
+                <p class="text-secondary lead">خوشحال می‌شوم نظرات، پیشنهادات یا سوالات شما را بشنوم. فرم زیر را پر کنید تا در اسرع وقت پاسخ دهم.</p>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <!-- ستون فرم -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold mb-4"><i class="bi bi-envelope-paper"></i> ارسال پیام</h5>
+
+                        <form method="post" action="{% url 'contact:form' %}" class="contact-form">
+                            {% csrf_token %}
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    {{ form.name|as_crispy_field }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form.email|as_crispy_field }}
+                                </div>
+                                <div class="col-12">
+                                    {{ form.subject|as_crispy_field }}
+                                </div>
+                                <div class="col-12">
+                                    {{ form.message|as_crispy_field }}
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="bi bi-send"></i> ارسال پیام
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ستون اطلاعات تماس -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold mb-4"><i class="bi bi-info-circle"></i> اطلاعات تماس</h5>
+
+                        <div class="contact-info">
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="contact-icon bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="bi bi-envelope fs-4 text-primary"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">ایمیل</h6>
+                                    <p class="text-secondary mb-0">{{ about.email|default:"94poem@mail.com" }}</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="contact-icon bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="bi bi-phone fs-4 text-success"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">تلفن</h6>
+                                    <p class="text-secondary mb-0">{{ about.phone|default:"09178938093" }}</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="contact-icon bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="bi bi-geo-alt fs-4 text-warning"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">آدرس</h6>
+                                    <p class="text-secondary mb-0">{{ about.address|default:"شیراز، شیراز" }}</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start">
+                                <div class="contact-icon bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="bi bi-clock fs-4 text-info"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">ساعات پاسخگویی</h6>
+                                    <p class="text-secondary mb-0">شنبه تا چهارشنبه ۹ الی ۱۸</p>
+                                    <p class="text-secondary mb-0">پنجشنبه ۹ الی ۱۳</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h6 class="fw-bold mb-3">شبکه‌های اجتماعی</h6>
+                        <div class="social-links d-flex gap-3">
+                            {% if about.github_url %}
+                                <a href="{{ about.github_url }}" target="_blank" class="btn btn-outline-dark btn-sm rounded-circle p-2" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                            {% endif %}
+                            {% if about.linkedin_url %}
+                                <a href="{{ about.linkedin_url }}" target="_blank" class="btn btn-outline-primary btn-sm rounded-circle p-2" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-linkedin"></i>
+                                </a>
+                            {% endif %}
+                            {% if about.twitter_url %}
+                                <a href="{{ about.twitter_url }}" target="_blank" class="btn btn-outline-info btn-sm rounded-circle p-2" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-twitter"></i>
+                                </a>
+                            {% endif %}
+                            {% if about.instagram_url %}
+                                <a href="{{ about.instagram_url }}" target="_blank" class="btn btn-outline-danger btn-sm rounded-circle p-2" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                            {% endif %}
+                            {% if about.youtube_url %}
+                                <a href="{{ about.youtube_url }}" target="_blank" class="btn btn-outline-danger btn-sm rounded-circle p-2" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-youtube"></i>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-section {
+        background: #f8f9fa;
+    }
+    [data-bs-theme="dark"] .contact-section {
+        background: #2b3035;
+    }
+    .contact-icon {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .contact-form .form-control {
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        padding: 0.75rem 1rem;
+    }
+    .contact-form .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+    .contact-form .form-label {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+    }
+    .contact-form .invalid-feedback {
+        font-size: 0.85rem;
+    }
+    .btn-outline-dark:hover {
+        background-color: #212529;
+        color: #fff;
+    }
+    .btn-outline-primary:hover {
+        background-color: #0d6efd;
+        color: #fff;
+    }
+    .btn-outline-info:hover {
+        background-color: #0dcaf0;
+        color: #fff;
+    }
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: #fff;
+    }
+    .social-links .btn {
+        transition: all 0.3s ease;
+    }
+    .social-links .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    @media (max-width: 768px) {
+        .contact-section .card-body {
+            padding: 1.5rem !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // ارسال مجدد فرم با دکمه بازگشت (در صورت نیاز)
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('.contact-form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const btn = this.querySelector('button[type="submit"]');
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> در حال ارسال...';
+                btn.disabled = true;
+            });
+        }
+    });
+</script>
+{% endblock %}

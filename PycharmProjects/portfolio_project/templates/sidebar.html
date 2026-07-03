@@ -1,0 +1,29 @@
+<div class="sidebar">
+    <div class="card mb-4">
+        <div class="card-header">جستجو</div>
+        <div class="card-body">
+            <form method="get" action="">
+                <div class="input-group">
+                    <input type="text" name="q" class="form-control" placeholder="جستجو..." value="{{ search_query }}">
+                    <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if categories %}
+    <div class="card mb-4">
+        <div class="card-header">دسته‌بندی‌ها</div>
+        <div class="card-body">
+            <ul class="list-unstyled">
+                <li><a href="{% url 'portfolio:list' %}" class="text-decoration-none {% if not current_category %}fw-bold{% endif %}">همه</a></li>
+                {% for cat in categories %}
+                    <li><a href="?category={{ cat.slug }}{% if search_query %}&q={{ search_query }}{% endif %}" class="text-decoration-none {% if current_category == cat.slug %}fw-bold{% endif %}">{{ cat.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- سایر ویجت‌ها مانند آخرین مطالب، برچسب‌ها و ... -->
+</div>

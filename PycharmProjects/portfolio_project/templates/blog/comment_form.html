@@ -1,0 +1,44 @@
+{% load crispy_forms_filters %}
+{% load crispy_forms_tags %}
+
+<form method="post" action="{% url 'blog:add_comment' post_slug %}" class="comment-form">
+    {% csrf_token %}
+    <div class="row g-3">
+        <div class="col-md-6">
+            {{ form.name|as_crispy_field }}
+        </div>
+        <div class="col-md-6">
+            {{ form.email|as_crispy_field }}
+        </div>
+        <div class="col-12">
+            {{ form.body|as_crispy_field }}
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-send"></i> ارسال نظر
+            </button>
+            <small class="text-muted ms-3">نظر شما پس از تأیید مدیر نمایش داده می‌شود.</small>
+        </div>
+    </div>
+</form>
+
+{% block extra_css %}
+<style>
+    .comment-form .form-control {
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .comment-form .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+    .comment-form .form-label {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+    }
+    .comment-form .invalid-feedback {
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}

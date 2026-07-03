@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}خانه - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero-section py-5" style="background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6 text-white">
+                    <h1 class="display-4 fw-bold">سلام، من {{ about.full_name|default:'توسعه‌دهنده' }} هستم</h1>
+                    <p class="lead typing-text" id="typing-text"></p>
+                    <p class="mb-4">{{ about.bio|striptags|truncatewords:30 }}</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{% url 'portfolio:list' %}" class="btn btn-light btn-lg">
+                            <i class="bi bi-grid-3x3-gap"></i> مشاهده نمونه‌کارها
+                        </a>
+                        {% if about.resume_file %}
+                            <a href="{{ about.resume_file.url }}" class="btn btn-outline-light btn-lg" target="_blank">
+                                <i class="bi bi-file-pdf"></i> دانلود رزومه
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    {% if about.profile_image %}
+                        <img src="{{ about.profile_image.url }}" alt="{{ about.full_name }}"
+                             class="img-fluid rounded-circle shadow-lg"
+                             style="max-width: 300px; border: 5px solid white;">
+                    {% else %}
+                        <i class="bi bi-person-circle display-1 text-white"></i>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- آمار -->
+    <section class="stats-section py-5 bg-light">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-3">
+                    <h2 class="display-4 fw-bold text-primary">{{ stats.projects_count }}</h2>
+                    <p class="text-secondary">پروژه</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="display-4 fw-bold text-primary">{{ stats.customers_count }}</h2>
+                    <p class="text-secondary">مشتری</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="display-4 fw-bold text-primary">{{ stats.experience_years }}</h2>
+                    <p class="text-secondary">سال تجربه</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="display-4 fw-bold text-primary">{{ stats.certificates_count }}</h2>
+                    <p class="text-secondary">گواهینامه</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- درباره من (خلاصه) -->
+    <section class="about-section py-5" id="about">
+        <div class="container">
+            <h2 class="text-center mb-5">درباره من</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <p class="lead">{{ about.bio|safe }}</p>
+                    <div class="row mt-4">
+                        <div class="col-sm-6"><i class="bi bi-envelope"></i> {{ about.email }}</div>
+                        <div class="col-sm-6"><i class="bi bi-phone"></i> {{ about.phone }}</div>
+                        <div class="col-sm-6"><i class="bi bi-geo-alt"></i> {{ about.address }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مهارت‌ها -->
+    <section class="skills-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">مهارت‌های من</h2>
+            <div class="row">
+                {% for skill in skills %}
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="bi {{ skill.icon }} fs-4 me-2 text-primary"></i>
+                            <span class="flex-grow-1">{{ skill.name }}</span>
+                            <span class="badge bg-secondary">{{ skill.percentage }}%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated"
+                                 role="progressbar" style="width: {{ skill.percentage }}%;"
+                                 aria-valuenow="{{ skill.percentage }}" aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-center">مهارتی ثبت نشده است.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- نمونه‌کارهای ویژه -->
+    <section class="featured-portfolio py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">نمونه‌کارهای ویژه</h2>
+            <div class="row g-4">
+                {% for project in featured_portfolios %}
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}"
+                                 loading="lazy">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ project.title }}</h5>
+                                <p class="card-text text-secondary">{{ project.description|striptags|truncatewords:15 }}</p>
+                                <a href="{% url 'portfolio:detail' project.slug %}" class="btn btn-primary btn-sm">مشاهده</a>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-center">هیچ نمونه‌کاری ثبت نشده است.</p>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-4">
+                <a href="{% url 'portfolio:list' %}" class="btn btn-outline-primary">مشاهده همه نمونه‌کارها</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- خدمات -->
+    <section class="services-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">خدمات من</h2>
+            <div class="row g-4">
+                {% for service in services %}
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <i class="bi {{ service.icon }} display-4 text-primary mb-3"></i>
+                            <h5>{{ service.title }}</h5>
+                            <p class="text-secondary">{{ service.description }}</p>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-center">هیچ خدماتی ثبت نشده است.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- آخرین مطالب وبلاگ -->
+    <section class="blog-preview py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">آخرین مطالب وبلاگ</h2>
+            <div class="row g-4">
+                {% for post in latest_posts %}
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}" loading="lazy">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ post.title }}</h5>
+                                <p class="card-text text-secondary">{{ post.excerpt|truncatewords:20 }}</p>
+                                <a href="{% url 'blog:detail' post.slug %}" class="btn btn-outline-primary btn-sm">ادامه
+                                    مطلب</a>
+                            </div>
+                            <div class="card-footer text-muted small">
+                                {{ post.published_date|date:"Y/m/d" }}
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-center">هیچ پستی منتشر نشده است.</p>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-4">
+                <a href="{% url 'blog:list' %}" class="btn btn-outline-primary">مشاهده همه مطالب</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script>
+        // Typing effect
+        document.addEventListener('DOMContentLoaded', function () {
+            const textElement = document.getElementById('typing-text');
+            if (textElement) {
+                const texts = [
+                    'توسعه‌دهنده Full Stack',
+                    'طراح وب',
+                    'متخصص Django',
+                    'عاشق کدنویسی'
+                ];
+                let index = 0;
+                let charIndex = 0;
+                let isDeleting = false;
+
+                function type() {
+                    const currentText = texts[index];
+                    if (!isDeleting) {
+                        textElement.textContent = currentText.substring(0, charIndex + 1);
+                        charIndex++;
+                        if (charIndex === currentText.length) {
+                            isDeleting = true;
+                            setTimeout(type, 2000);
+                            return;
+                        }
+                        setTimeout(type, 100);
+                    } else {
+                        textElement.textContent = currentText.substring(0, charIndex - 1);
+                        charIndex--;
+                        if (charIndex === 0) {
+                            isDeleting = false;
+                            index = (index + 1) % texts.length;
+                            setTimeout(type, 500);
+                            return;
+                        }
+                        setTimeout(type, 50);
+                    }
+                }
+
+                type();
+            }
+
+            // Theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function () {
+                    const currentTheme = document.documentElement.getAttribute('data-bs-theme') || 'light';
+                    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                    document.documentElement.setAttribute('data-bs-theme', newTheme);
+                    document.cookie = `theme=${newTheme}; path=/; max-age=31536000`;
+                    const icon = this.querySelector('i');
+                    if (newTheme === 'dark') {
+                        icon.className = 'bi bi-sun';
+                    } else {
+                        icon.className = 'bi bi-moon-stars';
+                    }
+                });
+            }
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}پیام شما ارسال شد - {{ SITE_NAME }}{% endblock %}
+
+{% block meta_description %}پیام شما با موفقیت ارسال شد{% endblock %}
+
+{% block content %}
+<section class="contact-success-section py-5 d-flex align-items-center" style="min-height: 70vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 text-center">
+                <div class="card shadow-sm border-0 p-4">
+                    <div class="card-body">
+                        <!-- آیکون موفقیت -->
+                        <div class="success-icon mb-4">
+                            <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-4" style="width: 100px; height: 100px;">
+                                <i class="bi bi-check-circle-fill text-success display-1 mx-auto" style="font-size: 4rem;"></i>
+                            </div>
+                        </div>
+
+                        <h1 class="display-6 fw-bold mb-3">پیام شما ارسال شد!</h1>
+                        <p class="lead text-secondary mb-4">
+                            از اینکه با من تماس گرفتید بسیار سپاسگزارم. پیام شما با موفقیت دریافت شد و در اسرع وقت (حداکثر ۲۴ ساعت) پاسخ خواهم داد.
+                        </p>
+                        <div class="alert alert-info d-flex align-items-start" role="alert">
+                            <i class="bi bi-info-circle-fill me-2 mt-1"></i>
+                            <div>
+                                <strong>نکته:</strong> لطفاً صندوق ایمیل خود را بررسی کنید. در صورت عدم دریافت پاسخ، از طریق ایمیل یا تلفن با ما تماس بگیرید.
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
+                            <a href="{% url 'core:index' %}" class="btn btn-primary">
+                                <i class="bi bi-house"></i> بازگشت به صفحه اصلی
+                            </a>
+                            <a href="{% url 'blog:list' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-pencil"></i> مشاهده وبلاگ
+                            </a>
+                            <a href="{% url 'portfolio:list' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-briefcase"></i> نمونه کارها
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- اطلاعات تماس دوباره -->
+                <div class="mt-4">
+                    <p class="text-secondary small">
+                        <i class="bi bi-envelope"></i> {{ about.email|default:"example@mail.com" }} &nbsp;|&nbsp;
+                        <i class="bi bi-phone"></i> {{ about.phone|default:"۰۹۱۲۳۴۵۶۷۸۹" }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-success-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+    [data-bs-theme="dark"] .contact-success-section {
+        background: linear-gradient(135deg, #2b3035 0%, #212529 100%);
+    }
+    .success-icon .bg-success.bg-opacity-10 {
+        background-color: rgba(25, 135, 84, 0.1) !important;
+    }
+    .success-icon .bi-check-circle-fill {
+        font-size: 4rem;
+        line-height: 1;
+    }
+    .alert-info {
+        background-color: rgba(13, 202, 240, 0.1);
+        border-color: rgba(13, 202, 240, 0.2);
+        color: #0dcaf0;
+        border-radius: 12px;
+        text-align: right;
+    }
+    .alert-info .bi-info-circle-fill {
+        font-size: 1.2rem;
+    }
+    @media (max-width: 768px) {
+        .contact-success-section .card-body {
+            padding: 1.5rem !important;
+        }
+        .success-icon .bg-success.bg-opacity-10 {
+            width: 80px;
+            height: 80px;
+        }
+        .success-icon .bi-check-circle-fill {
+            font-size: 3rem;
+        }
+    }
+</style>
+{% endblock %}

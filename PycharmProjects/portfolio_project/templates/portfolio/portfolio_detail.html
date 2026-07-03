@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ portfolio.title }} - {{ SITE_NAME }}{% endblock %}
+
+{% block meta_description %}{{ portfolio.description|striptags|truncatewords:30 }}{% endblock %}
+
+{% block og_title %}{{ portfolio.title }}{% endblock %}
+{% block og_description %}{{ portfolio.description|striptags|truncatewords:30 }}{% endblock %}
+{% block og_image %}{{ SITE_URL }}{{ portfolio.image.url }}{% endblock %}
+
+{% block twitter_title %}{{ portfolio.title }}{% endblock %}
+{% block twitter_description %}{{ portfolio.description|striptags|truncatewords:30 }}{% endblock %}
+{% block twitter_image %}{{ SITE_URL }}{{ portfolio.image.url }}{% endblock %}
+
+{% block content %}
+<section class="portfolio-detail-section py-5">
+    <div class="container">
+        <!-- مسیر راهنما (Breadcrumb) -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}">خانه</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'portfolio:list' %}">نمونه کارها</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ portfolio.title }}</li>
+            </ol>
+        </nav>
+
+        <div class="row g-5">
+            <!-- ستون اصلی: تصویر و توضیحات -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0 overflow-hidden">
+                    <img src="{{ portfolio.image.url }}" class="card-img-top" alt="{{ portfolio.title }}" style="max-height: 500px; object-fit: cover;">
+                    <div class="card-body">
+                        <h1 class="card-title display-6 fw-bold">{{ portfolio.title }}</h1>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge bg-secondary">{{ portfolio.category.name|default:'بدون دسته' }}</span>
+                            {% if portfolio.is_featured %}
+                                <span class="badge bg-warning">ویژه</span>
+                            {% endif %}
+                            <span class="badge bg-light text-dark"><i class="bi bi-calendar3"></i> {{ portfolio.created_date|date:"Y/m/d" }}</span>
+                        </div>
+                        <div class="portfolio-content">
+                            {{ portfolio.description|safe }}
+                        </div>
+
+                        <!-- تکنولوژی‌ها -->
+                        <div class="mt-4">
+                            <h6 class="fw-bold">تکنولوژی‌های استفاده شده:</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                {% for tech in portfolio.technologies.split %}
+                                    <span class="badge bg-primary bg-opacity-10 text-primary fs-6 p-2">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- لینک‌های پروژه -->
+                        <div class="mt-4 d-flex flex-wrap gap-3">
+                            {% if portfolio.live_url %}
+                                <a href="{{ portfolio.live_url }}" target="_blank" class="btn btn-success">
+                                    <i class="bi bi-box-arrow-up-right"></i> مشاهده نسخه آنلاین
+                                </a>
+                            {% endif %}
+                            {% if portfolio.github_url %}
+                                <a href="{{ portfolio.github_url }}" target="_blank" class="btn btn-dark">
+                                    <i class="bi bi-github"></i> مشاهده در گیت‌هاب
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سایدبار -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-transparent fw-bold">اطلاعات پروژه</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>دسته‌بندی</span>
+                            <span>{{ portfolio.category.name|default:'ندارد' }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>تاریخ انتشار</span>
+                            <span>{{ portfolio.created_date|date:"Y/m/d" }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>وضعیت</span>
+                            {% if portfolio.is_featured %}
+                                <span class="badge bg-warning">ویژه</span>
+                            {% else %}
+                                <span class="badge bg-secondary">عادی</span>
+                            {% endif %}
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- پروژه‌های مرتبط -->
+                {% if related_portfolios %}
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-transparent fw-bold">پروژه‌های مرتبط</div>
+                        <div class="card-body p-0">
+                            <ul class="list-group list-group-flush">
+                                {% for related in related_portfolios %}
+                                    <li class="list-group-item d-flex align-items-center">
+                                        <img src="{{ related.image.url }}" alt="{{ related.title }}" style="width: 50px; height: 40px; object-fit: cover; border-radius: 8px;" class="me-3">
+                                        <div>
+                                            <a href="{% url 'portfolio:detail' related.slug %}" class="text-decoration-none fw-semibold">{{ related.title }}</a>
+                                            <div class="small text-secondary">{{ related.category.name|default:'' }}</div>
+                                        </div>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- دکمه بازگشت -->
+                <div class="mt-3">
+                    <a href="{% url 'portfolio:list' %}" class="btn btn-outline-primary w-100"><i class="bi bi-arrow-right"></i> بازگشت به لیست پروژه‌ها</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .portfolio-content {
+        line-height: 1.9;
+        color: #212529;
+    }
+    .portfolio-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        margin: 16px 0;
+    }
+    .portfolio-content h2, .portfolio-content h3, .portfolio-content h4 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    .portfolio-content ul, .portfolio-content ol {
+        padding-right: 1.5rem;
+    }
+    .badge.bg-primary.bg-opacity-10 {
+        background-color: rgba(13, 110, 253, 0.1) !important;
+        color: #0d6efd;
+    }
+    .list-group-item {
+        border-left: none;
+        border-right: none;
+    }
+    .list-group-item:first-child {
+        border-top: none;
+    }
+    .list-group-item:last-child {
+        border-bottom: none;
+    }
+    .card-header {
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        padding: 1rem 1.25rem;
+    }
+    @media (max-width: 768px) {
+        .portfolio-detail-section .card-img-top {
+            max-height: 300px;
+        }
+    }
+</style>
+{% endblock %}
